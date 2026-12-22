@@ -61,6 +61,17 @@ class TestConfig(unittest.TestCase):
         formatted_with_drive = format_email_body_with_links(body_with_some_links)
         self.assertIn("drive.google.com", formatted_with_drive)
 
+    def test_ats_board_configs(self):
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ, {
+            "GREENHOUSE_BOARDS": "anthropic,stripe,figma",
+            "ASHBY_ORGS": "openai,modal,perplexity"
+        }):
+            cfg = load_config()
+            self.assertEqual(cfg.greenhouse_boards, ["anthropic", "stripe", "figma"])
+            self.assertEqual(cfg.ashby_orgs, ["openai", "modal", "perplexity"])
+
 if __name__ == "__main__":
     unittest.main()
 
